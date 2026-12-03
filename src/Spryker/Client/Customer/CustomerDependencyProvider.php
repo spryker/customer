@@ -78,6 +78,8 @@ class CustomerDependencyProvider extends AbstractDependencyProvider
     }
 
     /**
+     * @api
+     *
      * @return array<\Spryker\Client\Customer\Dependency\Plugin\CustomerSessionGetPluginInterface>
      */
     protected function getCustomerSessionGetPlugins()
@@ -86,6 +88,8 @@ class CustomerDependencyProvider extends AbstractDependencyProvider
     }
 
     /**
+     * @api
+     *
      * @return array<\Spryker\Client\Customer\Dependency\Plugin\CustomerSessionSetPluginInterface>
      */
     protected function getCustomerSessionSetPlugins()
@@ -94,6 +98,8 @@ class CustomerDependencyProvider extends AbstractDependencyProvider
     }
 
     /**
+     * @api
+     *
      * @return array<\Spryker\Client\CustomerExtension\Dependency\Plugin\DefaultAddressChangePluginInterface>
      */
     protected function getDefaultAddressChangePlugins()
@@ -102,6 +108,8 @@ class CustomerDependencyProvider extends AbstractDependencyProvider
     }
 
     /**
+     * @api
+     *
      * @return array<\Spryker\Client\CustomerExtension\Dependency\Plugin\CustomerSecuredPatternRulePluginInterface>
      */
     protected function getCustomerSecuredPatternRulePlugins(): array
@@ -198,6 +206,8 @@ class CustomerDependencyProvider extends AbstractDependencyProvider
     }
 
     /**
+     * @api
+     *
      * @throws \Spryker\Client\Customer\Exception\MissingAccessTokenAuthenticationHandlerPluginException
      *
      * @return \Spryker\Client\CustomerExtension\Dependency\Plugin\AccessTokenAuthenticationHandlerPluginInterface

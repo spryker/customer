@@ -232,6 +232,8 @@ class CustomerDependencyProvider extends AbstractBundleDependencyProvider
     }
 
     /**
+     * @api
+     *
      * @return array<\Spryker\Zed\Customer\Dependency\Plugin\CustomerAnonymizerPluginInterface>
      */
     protected function getCustomerAnonymizerPlugins()
@@ -268,6 +270,8 @@ class CustomerDependencyProvider extends AbstractBundleDependencyProvider
     }
 
     /**
+     * @api
+     *
      * @return array<\Spryker\Zed\Customer\Dependency\Plugin\CustomerTransferExpanderPluginInterface>
      */
     protected function getCustomerTransferExpanderPlugins()
@@ -372,6 +376,8 @@ class CustomerDependencyProvider extends AbstractBundleDependencyProvider
     }
 
     /**
+     * @api
+     *
      * @return list<\Spryker\Zed\CustomerExtension\Dependency\Plugin\PostCustomerRegistrationPluginInterface>
      */
     protected function getPostCustomerRegistrationPlugins(): array
@@ -394,6 +400,8 @@ class CustomerDependencyProvider extends AbstractBundleDependencyProvider
     }
 
     /**
+     * @api
+     *
      * @return array<\Spryker\Zed\CustomerExtension\Dependency\Plugin\CustomerTableActionExpanderPluginInterface>
      */
     protected function getCustomerTableActionExpanderPlugins(): array
@@ -411,6 +419,8 @@ class CustomerDependencyProvider extends AbstractBundleDependencyProvider
     }
 
     /**
+     * @api
+     *
      * @return list<\Spryker\Zed\CustomerExtension\Dependency\Plugin\CustomerPostDeletePluginInterface>
      */
     protected function getCustomerPostDeletePlugins(): array
@@ -457,6 +467,8 @@ class CustomerDependencyProvider extends AbstractBundleDependencyProvider
     }
 
     /**
+     * @api
+     *
      * @return array<\Spryker\Zed\CustomerExtension\Dependency\Plugin\CustomerValidatorPluginInterface>
      */
     protected function getCustomerValidatorPlugins(): array
@@ -474,6 +486,8 @@ class CustomerDependencyProvider extends AbstractBundleDependencyProvider
     }
 
     /**
+     * @api
+     *
      * @return array<\Spryker\Zed\CustomerExtension\Dependency\Plugin\AddressValidatorPluginInterface>
      */
     protected function getAddressValidatorPlugins(): array
@@ -491,6 +505,8 @@ class CustomerDependencyProvider extends AbstractBundleDependencyProvider
     }
 
     /**
+     * @api
+     *
      * @return array<\Spryker\Zed\CustomerExtension\Dependency\Plugin\CustomerPreUpdatePluginInterface>
      */
     protected function getCustomerPreUpdatePlugins(): array
@@ -528,6 +544,8 @@ class CustomerDependencyProvider extends AbstractBundleDependencyProvider
     }
 
     /**
+     * @api
+     *
      * @return array<\Spryker\Zed\CustomerExtension\Dependency\Plugin\OauthCustomerAuthenticationStrategyPluginInterface>
      */
     protected function getOauthCustomerAuthenticationStrategyPlugins(): array
@@ -545,6 +563,8 @@ class CustomerDependencyProvider extends AbstractBundleDependencyProvider
     }
 
     /**
+     * @api
+     *
      * @return array<\Spryker\Zed\CustomerExtension\Dependency\Plugin\OauthCustomerPostResolvePluginInterface>
      */
     protected function getOauthCustomerPostResolvePlugins(): array
@@ -562,6 +582,8 @@ class CustomerDependencyProvider extends AbstractBundleDependencyProvider
     }
 
     /**
+     * @api
+     *
      * @return array<\Spryker\Zed\CustomerExtension\Dependency\Plugin\OauthCustomerRestrictionPluginInterface>
      */
     protected function getOauthCustomerRestrictionPlugins(): array
