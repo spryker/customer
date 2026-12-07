@@ -7,6 +7,7 @@
 
 namespace Spryker\Zed\Customer\Communication;
 
+use Spryker\Client\SecurityBlocker\SecurityBlockerClientInterface;
 use Spryker\Zed\Customer\Communication\Form\AddressForm;
 use Spryker\Zed\Customer\Communication\Form\CustomerDeleteForm;
 use Spryker\Zed\Customer\Communication\Form\CustomerForm;
@@ -14,6 +15,8 @@ use Spryker\Zed\Customer\Communication\Form\CustomerUpdateForm;
 use Spryker\Zed\Customer\Communication\Form\DataProvider\AddressFormDataProvider;
 use Spryker\Zed\Customer\Communication\Form\DataProvider\CustomerFormDataProvider;
 use Spryker\Zed\Customer\Communication\Form\DataProvider\CustomerUpdateFormDataProvider;
+use Spryker\Zed\Customer\Communication\Limiter\PasswordResetRequestLimiter;
+use Spryker\Zed\Customer\Communication\Limiter\PasswordResetRequestLimiterInterface;
 use Spryker\Zed\Customer\Communication\Reader\CustomerSuggestionReader;
 use Spryker\Zed\Customer\Communication\Reader\CustomerSuggestionReaderInterface;
 use Spryker\Zed\Customer\Communication\Table\AddressTable;
@@ -203,5 +206,15 @@ class CustomerCommunicationFactory extends AbstractCommunicationFactory
     public function createCustomerSuggestionReader(): CustomerSuggestionReaderInterface
     {
         return new CustomerSuggestionReader($this->getFacade(), $this->getConfig());
+    }
+
+    public function createPasswordResetRequestLimiter(): PasswordResetRequestLimiterInterface
+    {
+        return new PasswordResetRequestLimiter($this->getSecurityBlockerClient(), $this->getConfig());
+    }
+
+    public function getSecurityBlockerClient(): SecurityBlockerClientInterface
+    {
+        return $this->getProvidedDependency(CustomerDependencyProvider::CLIENT_SECURITY_BLOCKER);
     }
 }

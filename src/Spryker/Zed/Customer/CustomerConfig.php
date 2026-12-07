@@ -29,6 +29,16 @@ class CustomerConfig extends AbstractBundleConfig
 
     protected const int PASSWORD_CHANGE_ATTEMPT_LIMIT_TTL_SECONDS = 900;
 
+    protected const int PASSWORD_RESET_REQUEST_ATTEMPT_LIMIT = 3;
+
+    protected const int PASSWORD_RESET_REQUEST_COUNTING_WINDOW_MINUTES = 15;
+
+    protected const int SECONDS_PER_MINUTE = 60;
+
+    protected const string CONFIGURATION_KEY_PASSWORD_RESET_NUMBER_OF_REQUESTS = 'security:password_reset:customer:number_of_requests';
+
+    protected const string CONFIGURATION_KEY_PASSWORD_RESET_COUNTING_WINDOW = 'security:password_reset:customer:counting_window';
+
     /**
      * @api
      *
@@ -188,6 +198,37 @@ class CustomerConfig extends AbstractBundleConfig
     public function getPasswordChangeAttemptLimitTtl(): int
     {
         return static::PASSWORD_CHANGE_ATTEMPT_LIMIT_TTL_SECONDS;
+    }
+
+    /**
+     * Specification:
+     * - Returns the maximum number of password reset requests per email address in one fixed window.
+     * - Applies to the password reset requests that reach `GatewayController::sendPasswordRestoreMailAction()`, for example from the Storefront and the Storefront API.
+     * - Counts every request for the email address, from every IP address, also for an email address without an account.
+     * - The window starts at the first request and ends after `getPasswordResetRequestAttemptLimitTtl()` seconds.
+     * - Reads the `security:password_reset:customer:number_of_requests` Back Office setting (Security > Password Reset).
+     * - Returns `3` when the setting has no value.
+     * - Returns `0` when no limit is applied. A negative value also disables the limit.
+     *
+     * @api
+     */
+    public function getPasswordResetRequestAttemptLimit(): int
+    {
+        return (int)$this->getModuleConfig(static::CONFIGURATION_KEY_PASSWORD_RESET_NUMBER_OF_REQUESTS, static::PASSWORD_RESET_REQUEST_ATTEMPT_LIMIT);
+    }
+
+    /**
+     * Specification:
+     * - Returns the length of the password reset request limit window in seconds, counted from the first request in the window.
+     * - Reads the `security:password_reset:customer:counting_window` Back Office setting (Security > Password Reset) in minutes.
+     * - Returns `900` seconds when the setting has no value.
+     * - A value below `60` is raised to `60` seconds by `SecurityBlockerClient::incrementAttemptCount()`.
+     *
+     * @api
+     */
+    public function getPasswordResetRequestAttemptLimitTtl(): int
+    {
+        return (int)$this->getModuleConfig(static::CONFIGURATION_KEY_PASSWORD_RESET_COUNTING_WINDOW, static::PASSWORD_RESET_REQUEST_COUNTING_WINDOW_MINUTES) * static::SECONDS_PER_MINUTE;
     }
 
     /**

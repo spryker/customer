@@ -8,10 +8,12 @@
 namespace Spryker\Zed\Customer\Communication\Controller;
 
 use Generated\Shared\Transfer\AddressTransfer;
+use Generated\Shared\Transfer\CustomerErrorTransfer;
 use Generated\Shared\Transfer\CustomerResponseTransfer;
 use Generated\Shared\Transfer\CustomerTransfer;
 use Generated\Shared\Transfer\OauthCustomerResolveRequestTransfer;
 use Generated\Shared\Transfer\OauthCustomerResolveResponseTransfer;
+use Spryker\Shared\Customer\Code\Messages;
 use Spryker\Zed\Customer\Business\Exception\AddressNotFoundException;
 use Spryker\Zed\Customer\Business\Exception\CustomerNotFoundException;
 use Spryker\Zed\Kernel\Communication\Controller\AbstractGatewayController;
@@ -60,6 +62,12 @@ class GatewayController extends AbstractGatewayController
      */
     public function sendPasswordRestoreMailAction(CustomerTransfer $customerTransfer)
     {
+        if (!$this->getFactory()->createPasswordResetRequestLimiter()->reserveRequest((string)$customerTransfer->getEmail())) {
+            return (new CustomerResponseTransfer())
+                ->setIsSuccess(false)
+                ->addError((new CustomerErrorTransfer())->setMessage(Messages::CUSTOMER_PASSWORD_RECOVERY_LIMIT_REACHED));
+        }
+
         return $this->getFacade()
             ->sendPasswordRestoreMail($customerTransfer);
     }

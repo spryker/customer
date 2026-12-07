@@ -199,6 +199,7 @@ class CustomerDependencyProvider extends AbstractBundleDependencyProvider
         $container = $this->addSubRequestHandler($container);
         $container = $this->provideCustomerTableActionPlugins($container);
         $container = $this->addRouterFacade($container);
+        $container = $this->addSecurityBlockerClient($container);
 
         return $container;
     }

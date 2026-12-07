@@ -57,3 +57,15 @@ Actions,Aktionen
 Status,Status
 Comment,Kommentar
 Store,Store
+Security,Sicherheit
+"Protection of the login forms, password reset forms and API endpoints of the Storefront, Back Office and Merchant Portal.","Schutz der Anmeldeformulare, der Formulare zum Zurücksetzen des Passworts und der API-Endpunkte von Storefront, Back Office und Merchant Portal."
+"Password Reset","Passwort zurücksetzen"
+"How many password reset requests one email address can make before no more reset mails are sent for a time.","Wie viele Anfragen zum Zurücksetzen des Passworts eine E-Mail-Adresse stellen kann, bevor für eine Zeit keine Mails zum Zurücksetzen mehr gesendet werden."
+"Requests per Email Address","Anfragen pro E-Mail-Adresse"
+"Counting Window (Minutes)","Zählzeitraum (Minuten)"
+"Minutes in which the password reset requests for one email address are counted, starting with the first one. A whole number from 1 to 1440.","Minuten, in denen die Anfragen zum Zurücksetzen des Passworts für eine E-Mail-Adresse gezählt werden, beginnend mit der ersten. Eine ganze Zahl von 1 bis 1440."
+"Enter a whole number from 1 to 100.","Geben Sie eine ganze Zahl von 1 bis 100 ein."
+"Enter a whole number from 1 to 1440.","Geben Sie eine ganze Zahl von 1 bis 1440 ein."
+"Customer Accounts",Kundenkonten
+"Storefront customer accounts, for the Storefront password reset form and the password reset APIs.","Kundenkonten der Storefront, für das Formular zum Zurücksetzen des Passworts in der Storefront und die APIs zum Zurücksetzen des Passworts."
+"Password reset requests for one email address, from any IP address, after which no reset mail is sent until the counting window ends. Requests for an email address without an account are also counted. A whole number from 1 to 100.","Anfragen zum Zurücksetzen des Passworts für eine E-Mail-Adresse, von jeder IP-Adresse, nach denen bis zum Ende des Zählzeitraums keine Mail zum Zurücksetzen gesendet wird. Anfragen für eine E-Mail-Adresse ohne Konto werden auch gezählt. Eine ganze Zahl von 1 bis 100."

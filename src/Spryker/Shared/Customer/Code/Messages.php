@@ -66,6 +66,8 @@ interface Messages
      */
     public const CUSTOMER_PASSWORD_RECOVERY_MAIL_SENT = 'customer.password.recovery.mail.sent';
 
+    public const string CUSTOMER_PASSWORD_RECOVERY_LIMIT_REACHED = 'customer.password.recovery.limit_reached';
+
     /**
      * @var string
      */

@@ -57,3 +57,15 @@ Actions,Actions
 Status,Status
 Comment,Comment
 Store,Store
+Security,Security
+"Protection of the login forms, password reset forms and API endpoints of the Storefront, Back Office and Merchant Portal.","Protection of the login forms, password reset forms and API endpoints of the Storefront, Back Office and Merchant Portal."
+"Password Reset","Password Reset"
+"How many password reset requests one email address can make before no more reset mails are sent for a time.","How many password reset requests one email address can make before no more reset mails are sent for a time."
+"Requests per Email Address","Requests per Email Address"
+"Counting Window (Minutes)","Counting Window (Minutes)"
+"Minutes in which the password reset requests for one email address are counted, starting with the first one. A whole number from 1 to 1440.","Minutes in which the password reset requests for one email address are counted, starting with the first one. A whole number from 1 to 1440."
+"Enter a whole number from 1 to 100.","Enter a whole number from 1 to 100."
+"Enter a whole number from 1 to 1440.","Enter a whole number from 1 to 1440."
+"Customer Accounts","Customer Accounts"
+"Storefront customer accounts, for the Storefront password reset form and the password reset APIs.","Storefront customer accounts, for the Storefront password reset form and the password reset APIs."
+"Password reset requests for one email address, from any IP address, after which no reset mail is sent until the counting window ends. Requests for an email address without an account are also counted. A whole number from 1 to 100.","Password reset requests for one email address, from any IP address, after which no reset mail is sent until the counting window ends. Requests for an email address without an account are also counted. A whole number from 1 to 100."
