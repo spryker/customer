@@ -48,6 +48,8 @@ use Spryker\Zed\Customer\Business\Oauth\Resolver\OauthCustomerResolverInterface;
 use Spryker\Zed\Customer\Business\Oauth\Strategy\AcceptOnlyAuthenticationStrategy;
 use Spryker\Zed\Customer\Business\Oauth\Strategy\AuthenticationStrategyInterface;
 use Spryker\Zed\Customer\Business\Oauth\Strategy\CreateCustomerAuthenticationStrategy;
+use Spryker\Zed\Customer\Business\Reader\CustomerMailTemplatePreviewReader;
+use Spryker\Zed\Customer\Business\Reader\CustomerMailTemplatePreviewReaderInterface;
 use Spryker\Zed\Customer\Business\ReferenceGenerator\CustomerReferenceGenerator;
 use Spryker\Zed\Customer\Business\ReferenceGenerator\CustomerReferenceGeneratorInterface;
 use Spryker\Zed\Customer\Business\Sales\CustomerOrderHydrator;
@@ -95,6 +97,14 @@ class CustomerBusinessFactory extends AbstractBusinessFactory
         );
 
         return $customer;
+    }
+
+    public function createCustomerMailTemplatePreviewReader(): CustomerMailTemplatePreviewReaderInterface
+    {
+        return new CustomerMailTemplatePreviewReader(
+            $this->createCustomer(),
+            $this->getRepository(),
+        );
     }
 
     public function createPasswordChangeLimiter(): PasswordChangeLimiterInterface

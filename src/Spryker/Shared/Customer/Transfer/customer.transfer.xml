@@ -196,6 +196,9 @@
     </transfer>
 
     <transfer name="Filter">
+        <property name="limit" type="int"/>
+        <property name="orderBy" type="string"/>
+        <property name="orderDirection" type="string"/>
     </transfer>
 
     <transfer name="CustomerCriteriaFilter">
@@ -390,6 +393,26 @@
 
     <transfer name="RegionConditions" strict="true">
         <property name="iso2Codes" type="string[]" singular="iso2Code"/>
+    </transfer>
+
+    <transfer name="MailTemplatePreviewEntity" strict="true">
+        <property name="identifier" type="string"/>
+        <property name="label" type="string"/>
+        <property name="data" type="array" singular="dataItem" associative="true" description="The record as an array of its transfer, filled when the record is read by its identifier."/>
+    </transfer>
+
+    <transfer name="MailTemplatePreviewEntityCollection" strict="true">
+        <property name="mailTemplatePreviewEntities" type="MailTemplatePreviewEntity[]" singular="mailTemplatePreviewEntity"/>
+    </transfer>
+
+    <transfer name="MailTemplatePreviewEntityConditions" strict="true">
+        <property name="searchTerm" type="string"/>
+        <property name="identifiers" type="string[]" singular="identifier"/>
+        <property name="limit" type="int"/>
+    </transfer>
+
+    <transfer name="MailTemplatePreviewEntityCriteria" strict="true">
+        <property name="mailTemplatePreviewEntityConditions" type="MailTemplatePreviewEntityConditions"/>
     </transfer>
 
     <transfer name="SecurityCheckAttemptContext" strict="true">
