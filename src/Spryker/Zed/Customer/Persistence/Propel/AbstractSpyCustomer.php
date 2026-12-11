@@ -20,7 +20,7 @@ use Propel\Runtime\Map\TableMap;
  * application requirements. This class will only be generated as
  * long as it does not already exist in the output directory.
  *
- * @SuppressWarnings(PHPMD.ShortVariable)
+ * @SuppressWarnings("PHPMD.ShortVariable")
  */
 abstract class AbstractSpyCustomer extends BaseSpyCustomer
 {
