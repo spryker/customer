@@ -18,6 +18,9 @@ post:
         - Length:
               max: 100
               maxMessage: 'validation.max_length.plural'
+        - Regex:
+              pattern: '/^[^:\/<>]+$/'
+              message: 'customer.validation.name_pattern'
 
     lastName:
         - NotBlank:
@@ -25,6 +28,9 @@ post:
         - Length:
               max: 100
               maxMessage: 'validation.max_length.plural'
+        - Regex:
+              pattern: '/^[^:\/<>]+$/'
+              message: 'customer.validation.name_pattern'
 
     gender:
         - NotBlank:
@@ -86,6 +92,9 @@ patch:
                   - Length:
                         max: 100
                         maxMessage: 'validation.max_length.plural'
+                  - Regex:
+                        pattern: '/^[^:\/<>]+$/'
+                        message: 'customer.validation.name_pattern'
 
     lastName:
         - Optional:
@@ -95,6 +104,9 @@ patch:
                   - Length:
                         max: 100
                         maxMessage: 'validation.max_length.plural'
+                  - Regex:
+                        pattern: '/^[^:\/<>]+$/'
+                        message: 'customer.validation.name_pattern'
 
     gender:
         - Optional:
